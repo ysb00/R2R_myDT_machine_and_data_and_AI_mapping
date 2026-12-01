@@ -1,0 +1,87 @@
+# ============================================================
+# 데이터 소스 정의
+#
+# 역할 : 어떤 원본 데이터가 어느 설비에 속하고, 런(run)이 어떤 조건으로 구분되는지 정의.
+#
+# 핵심 개념 — factors (조건 벡터)
+#   실험마다 바꾸는 인자가 다르다. 실험1은 장력/리와인더/속도 3개, 실험2는 Kp/Ki 2개.
+#   대시보드는 이 factors 목록을 보고 런 선택 UI 를 '동적으로' 만든다.
+#   따라서 실험 종류가 늘어도 app.py 는 고치지 않는다.
+#
+#   factor 의 tag_id 는 그 인자가 설비의 어느 태그에 해당하는지를 가리킨다.
+#   이 연결 덕분에 "이번 실험에서 조작한 변수가 어느 요소에 걸려 있는지"를
+#   도면 위에 표시할 수 있다.
+#
+# 경로 : 모두 프로젝트 루트 기준 상대경로. 원본·캐시 모두 비공개(gitignore).
+# ============================================================
+
+datasets:
+
+  # ----------------------------------------------------------
+  # 실험 1 — 장력 / 리와인더 장력 / 웹 속도를 바꾼 실험
+  # ----------------------------------------------------------
+  - id: r2r_print_autolabel_2024
+    name: 실험1 · 장력-리와인더-속도 조건 변경
+    equipment_id: R2R_PRINT_01
+    enabled: true
+
+    source:
+      root: Data/R2R_printing_machine/Autolabeling
+      glob: "*.xlsx"
+      format: xlsx
+
+    # 런 조건이 파일명에 들어 있다. 210/210 파싱 성공 확인함.
+    # 예) "Tension= 3 Rewinder= 2 Speed= 100.xlsx"
+    filename_regex: 'Tension=\s*(?P<tension_set>\d+)\s+Rewinder=\s*(?P<rewinder_set>\d+)\s+Speed=\s*(?P<speed_set>\d+)'
+
+    factors:
+      - {key: tension_set,  short: T, name: 필름 장력 설정,    tag_id: FILM_TENSION_SET, unit: kg}
+      - {key: rewinder_set, short: R, name: 리와인더 장력 설정, tag_id: RW_TENSION_SET,   unit: kg}
+      - {key: speed_set,    short: V, name: 웹 속도 설정,       tag_id: WEB_SPEED_SET,    unit: mm/s}
+
+    time:
+      column: "Date"
+      sample_hz: 9.26         # 전수 검증 결과: dt 중앙값 0.108~0.109s (210런 모두)
+
+    cache:
+      dir: cache/r2r_print_autolabel_2024
+      index: cache/r2r_print_autolabel_2024/runs_index.csv
+
+    note: >
+      조건 격자 = Tension(3,4,5,6,7) x Rewinder(2~7) x Speed(50~200, 25 간격) = 210런.
+      런당 약 1279행 x 36열, 약 140초 분량.
+
+  # ----------------------------------------------------------
+  # 실험 2 — Kp / Ki 를 바꾼 실험  (원본 미도착 상태. 폴더가 들어오면 enabled: true)
+  #
+  #  채워야 할 것 3가지
+  #   1) source.root       실제 폴더 경로
+  #   2) filename_regex    파일명에서 Kp/Ki 를 뽑는 정규식 (실제 파일명 확인 후)
+  #   3) factors           아래 초안 확인
+  #  열 구성이 실험1과 같다면 tags.csv 는 그대로 재사용된다.
+  # ----------------------------------------------------------
+  - id: r2r_print_kpki
+    name: 실험2 · Kp-Ki 제어 파라미터 변경
+    equipment_id: R2R_PRINT_01
+    enabled: false
+
+    source:
+      root: Data/R2R_printing_machine/KpKi_experiment      # TODO 실제 경로 확인
+      glob: "*.xlsx"
+      format: xlsx
+
+    filename_regex: 'Kp=\s*(?P<kp>\d+)\s+Ki=\s*(?P<ki>\d+)'   # TODO 실제 파일명 확인
+
+    factors:
+      - {key: kp, short: KP, name: 리와인더 제어 Kp, tag_id: RW_KP, unit: "-"}
+      - {key: ki, short: KI, name: 리와인더 제어 KI, tag_id: RW_KI, unit: "-"}
+
+    time:
+      column: "Date"
+      sample_hz: 9.26
+
+    cache:
+      dir: cache/r2r_print_kpki
+      index: cache/r2r_print_kpki/runs_index.csv
+
+    note: 원본 데이터 미도착. 폴더 경로와 파일명 규칙 확인 후 enabled 를 true 로 바꿀 것.

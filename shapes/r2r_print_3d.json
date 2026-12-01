@@ -1,0 +1,386 @@
+{
+  "_comment": [
+    "역할: 3D 형상 정의. element_id 를 STEP 어셈블리의 바운딩박스에 연결한다 (A안 - 블록 3D).",
+    "생성: Code/tools/build_shape_3d.py (선언) + Code/tools/extract_3d_bbox.py (좌표).",
+    "손으로 고치지 말 것 — 매핑을 바꾸려면 build_shape_3d.py 의 MAPPING 을 고치고 다시 실행한다.",
+    "좌표계: STEP 전역좌표 mm. x = 웹 진행방향(권출 -> 권취), y = 설비 폭, z = 높이.",
+    "element_id 는 2D(shapes/r2r_print_2d.json)와 동일하다. 태그·AI 연결은 그대로 재사용된다.",
+    "confidence=estimated 인 요소는 위치 추론이므로 대시보드에서 따로 표시한다."
+  ],
+  "shape_id": "r2r_print_3d",
+  "equipment_id": "R2R_PRINT_01",
+  "kind": "bbox_blocks",
+  "units": "mm",
+  "axes": {
+    "x": "웹 진행방향",
+    "y": "설비 폭",
+    "z": "높이"
+  },
+  "source": {
+    "step": "Machine_information_R2R_printing/3D design diagram/R2R SCREEN PRINTER TOTAL ASSY_2026.02.26.stp",
+    "bbox_cache": "cache/shapes/step_bbox_global.csv",
+    "note": "전역좌표는 TopLoc_Location 을 루트부터 누적해 복원했다. 부모-자식 포함관계 10,501건 전수 검증에서 위반 0건."
+  },
+  "extent": {
+    "x_min": -964.7,
+    "x_max": 5560.2,
+    "y_min": -900.0,
+    "y_max": 900.0,
+    "z_min": -158.2,
+    "z_max": 1723.0
+  },
+  "context": [
+    {
+      "unit": "U1",
+      "name": "Unwinding unit",
+      "bbox": {
+        "x_min": -964.7,
+        "x_max": 785.0,
+        "y_min": -900.0,
+        "y_max": 900.0,
+        "z_min": -158.2,
+        "z_max": 1155.8
+      },
+      "y_clipped": true
+    },
+    {
+      "unit": "U2",
+      "name": "Screen printing unit",
+      "bbox": {
+        "x_min": 710.5,
+        "x_max": 2360.5,
+        "y_min": -813.9,
+        "y_max": 595.0,
+        "z_min": -156.5,
+        "z_max": 1723.0
+      },
+      "y_clipped": false
+    },
+    {
+      "unit": "U3",
+      "name": "Drying and sintering unit",
+      "bbox": {
+        "x_min": 2250.5,
+        "x_max": 4101.5,
+        "y_min": -804.6,
+        "y_max": 531.4,
+        "z_min": -156.0,
+        "z_max": 1693.5
+      },
+      "y_clipped": false
+    },
+    {
+      "unit": "U4",
+      "name": "Rewinding unit",
+      "bbox": {
+        "x_min": 4060.5,
+        "x_max": 5560.2,
+        "y_min": -805.5,
+        "y_max": 900.0,
+        "z_min": -157.0,
+        "z_max": 1703.5
+      },
+      "y_clipped": true
+    }
+  ],
+  "elements": [
+    {
+      "element_id": "UNWINDER",
+      "enabled": true,
+      "confidence": "confirmed",
+      "bbox": {
+        "x_min": -835.0,
+        "x_max": -485.0,
+        "y_min": -334.0,
+        "y_max": 334.0,
+        "z_min": 115.0,
+        "z_max": 465.0
+      },
+      "center": [
+        -660.0,
+        0.0,
+        290.0
+      ],
+      "size": [
+        350.0,
+        668.0,
+        350.0
+      ],
+      "step_names": [
+        "1202-1300-000:1"
+      ],
+      "evidence": "권출 샤프트(350파이 x 668). 권취측 1202-1300-000 과 동일 부품번호가 설비 양 끝에 대칭 배치. 같은 위치(x -660, z 290)에 1202-1410-000 구동부의 SHDW-56C 모터플랜지가 붙어 있다."
+    },
+    {
+      "element_id": "INFEEDER",
+      "enabled": true,
+      "confidence": "confirmed",
+      "bbox": {
+        "x_min": -385.3,
+        "x_max": -114.7,
+        "y_min": -358.0,
+        "y_max": 620.6,
+        "z_min": 683.7,
+        "z_max": 954.3
+      },
+      "center": [
+        -250.0,
+        131.3,
+        819.0
+      ],
+      "size": [
+        270.6,
+        978.6,
+        270.6
+      ],
+      "step_names": [
+        "1202-2100-100:1"
+      ],
+      "evidence": "270파이 구동 롤러. 자식에 CSF-32B-50-J2-MS(하모닉드라이브 정밀감속기), SGMJV-08A(야스카와 서보모터), SDW-80C(모터플랜지), 그리고 'web 300' (폭 300 필름이 감긴 형상)이 모두 들어 있다. schematic 의 Infeeder 녹색원 위치(x 측정 -250 ~ -364)와도 일치."
+    },
+    {
+      "element_id": "OUTFEEDER",
+      "enabled": true,
+      "confidence": "confirmed",
+      "bbox": {
+        "x_min": 4440.5,
+        "x_max": 4560.5,
+        "y_min": -358.0,
+        "y_max": 358.0,
+        "z_min": 236.0,
+        "z_max": 356.0
+      },
+      "center": [
+        4500.5,
+        0.0,
+        296.0
+      ],
+      "size": [
+        120.0,
+        716.0,
+        120.0
+      ],
+      "step_names": [
+        "1202-1600-000:1"
+      ],
+      "evidence": "120파이 구동 롤러. SHDW-56C 16x18 모터플랜지 + SPG SPI060-S-010 기어모터가 같은 좌표에 붙어 있다. 권취 유닛에서 권취 샤프트를 제외하면 유일한 구동 롤러이고, 바로 하류(x 4968)에 TS02 가 있어 '아웃피더 직후'라는 태그 설명과 맞는다."
+    },
+    {
+      "element_id": "REWINDER",
+      "enabled": true,
+      "confidence": "confirmed",
+      "bbox": {
+        "x_min": 5080.5,
+        "x_max": 5430.5,
+        "y_min": -334.0,
+        "y_max": 334.0,
+        "z_min": 115.0,
+        "z_max": 465.0
+      },
+      "center": [
+        5255.5,
+        0.0,
+        290.0
+      ],
+      "size": [
+        350.0,
+        668.0,
+        350.0
+      ],
+      "step_names": [
+        "1202-1300-000:1"
+      ],
+      "evidence": "권취 샤프트(350파이 x 668). 권출측과 동일 부품번호. 같은 위치에 1202-1410-000 구동부가 붙어 있다."
+    },
+    {
+      "element_id": "TS01",
+      "enabled": true,
+      "confidence": "confirmed",
+      "bbox": {
+        "x_min": 5013.2,
+        "x_max": 5073.8,
+        "y_min": -271.0,
+        "y_max": 271.0,
+        "z_min": 885.7,
+        "z_max": 946.3
+      },
+      "center": [
+        5043.5,
+        0.0,
+        916.0
+      ],
+      "size": [
+        60.6,
+        542.0,
+        60.6
+      ],
+      "step_names": [
+        "1900-000:laad cell"
+      ],
+      "evidence": "로드셀 롤러 z 916 (최상단). 이름에 'laad cell' 이 그대로 있다. 결정적 근거는 데이터다 — 210런 전수에서 TS01_TENSION 만 tension_set 과 상관 1.000 이고 rewinder_set 과는 0.000 이다. 즉 TS01 만 아웃피더 상류의 공정 장력존에 있다는 뜻이며, 이는 웹이 아직 내려오기 전인 상단 웹라인(z 916)과 일치한다. 두 참조도면도 Tension sensor #01 을 건조부 출구 상단에 표시한다."
+    },
+    {
+      "element_id": "TS02",
+      "enabled": true,
+      "confidence": "ambiguous",
+      "bbox": {
+        "x_min": 4937.8,
+        "x_max": 4999.2,
+        "y_min": -358.0,
+        "y_max": 358.0,
+        "z_min": 428.3,
+        "z_max": 489.7
+      },
+      "center": [
+        4968.5,
+        0.0,
+        459.0
+      ],
+      "size": [
+        61.4,
+        716.0,
+        61.4
+      ],
+      "step_names": [
+        "1910-000:1"
+      ],
+      "evidence": "로드셀 롤러 z 459. 권취 장력존에 있는 것은 확실하다 (TS02_TENSION 이 rewinder_set 과 상관 1.000). 다만 TS03 과의 구분은 확정되지 않았다 — 두 참조도면의 마커 '순서'는 TS02 가 더 낮다고 하여 z 459 를 가리키지만, schematic 마커의 '실측 위치'는 TS03 쪽을 z 459 로 가리킨다. 데이터는 두 채널 모두 rewinder_set 상관 1.000 이라 구분에 쓸 수 없다. 여기서는 두 도면이 일치하는 '순서'를 채택했다. 확인 필요."
+    },
+    {
+      "element_id": "TS03",
+      "enabled": true,
+      "confidence": "ambiguous",
+      "bbox": {
+        "x_min": 5023.0,
+        "x_max": 5084.0,
+        "y_min": -175.0,
+        "y_max": 175.0,
+        "z_min": 632.5,
+        "z_max": 693.5
+      },
+      "center": [
+        5053.5,
+        0.0,
+        663.0
+      ],
+      "size": [
+        61.0,
+        350.0,
+        61.0
+      ],
+      "step_names": [
+        "1900-007:2"
+      ],
+      "evidence": "로드셀 조립체 1900-000 의 감지 롤러 z 663. 권취 장력존에 있는 것은 확실하다 (rewinder_set 과 상관 1.000). TS02 와의 번호 배정은 미확정 — TS02 항목의 설명 참조."
+    },
+    {
+      "element_id": "WEB_LINE",
+      "enabled": true,
+      "confidence": "estimated",
+      "bbox": {
+        "x_min": 2074.8,
+        "x_max": 2135.2,
+        "y_min": -293.5,
+        "y_max": 292.5,
+        "z_min": 883.8,
+        "z_max": 944.2
+      },
+      "center": [
+        2105.0,
+        -0.5,
+        914.0
+      ],
+      "size": [
+        60.4,
+        586.0,
+        60.4
+      ],
+      "step_names": [
+        "1202-2320-000:3"
+      ],
+      "evidence": "상단 웹라인 위의 아이들 롤러(60파이 x 586, x 2105, z 914). TS01 의 로드셀 롤러(z 916)와 같은 높이여서 같은 웹라인임이 확인된다. 설비 중앙 부근이라 다른 요소와 겹치지 않는다. ※ 웹 속도 센서가 이 롤러에 달려 있다는 뜻이 아니다 — 웹 전 구간에 공통인 값을 걸어 둘 대표 지점으로 고른 것이다."
+    },
+    {
+      "element_id": "PRINT_UNIT",
+      "enabled": false,
+      "confidence": "confirmed",
+      "bbox": {
+        "x_min": 710.5,
+        "x_max": 1725.0,
+        "y_min": -475.0,
+        "y_max": 595.0,
+        "z_min": -156.5,
+        "z_max": 1723.0
+      },
+      "center": [
+        1217.8,
+        60.0,
+        783.2
+      ],
+      "size": [
+        1014.5,
+        1070.0,
+        1879.5
+      ],
+      "step_names": [
+        "12021-3000-000"
+      ],
+      "evidence": "스크린 인쇄 유닛 서브어셈블리(부품 6,125개). 2D 도면의 좌->우 배치와 일치."
+    },
+    {
+      "element_id": "DRY_UNIT",
+      "enabled": false,
+      "confidence": "confirmed",
+      "bbox": {
+        "x_min": 2250.5,
+        "x_max": 4101.5,
+        "y_min": -804.6,
+        "y_max": 531.4,
+        "z_min": -156.0,
+        "z_max": 1693.5
+      },
+      "center": [
+        3176.0,
+        -136.6,
+        768.8
+      ],
+      "size": [
+        1851.0,
+        1336.0,
+        1849.5
+      ],
+      "step_names": [
+        "1202-2200-200-R1:1",
+        "1202-2200-300-R1:1"
+      ],
+      "evidence": "건조부 2기(x 2726 / 3629)를 하나의 요소로 묶었다. 2D 도면에서도 Drying and sintering unit 한 구획이다."
+    },
+    {
+      "element_id": "EDGE_GUIDER_01",
+      "enabled": false,
+      "confidence": "estimated",
+      "bbox": {
+        "x_min": 478.5,
+        "x_max": 707.1,
+        "y_min": -284.8,
+        "y_max": 236.0,
+        "z_min": 127.0,
+        "z_max": 476.7
+      },
+      "center": [
+        592.8,
+        -24.4,
+        301.9
+      ],
+      "size": [
+        228.6,
+        520.8,
+        349.7
+      ],
+      "step_names": [
+        "EPC (BST 80Dx350Lx300C)-Web 300(__):1"
+      ],
+      "evidence": "EPC(BST 80Dx350Lx300C) 웹가이드. 권출 유닛 내 x 518 에 있다. 2D 도면에는 이 위치에 Edge guider 가 표기되어 있으나 도면이 개략도라 좌표 대조는 불가능해 estimated 로 둔다."
+    }
+  ]
+}

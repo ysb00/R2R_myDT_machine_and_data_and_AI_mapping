@@ -1,0 +1,37 @@
+tag_id,element_id,name_ko,source_column,unit,kind,panel,sample_hz,note
+TS01_TENSION,TS01,장력 #01,Film Tension #1 (kg),kg,measured,sensor,9.26,건조부 출구 / 상단 웹라인
+TS02_TENSION,TS02,장력 #02,Film Tension #2 (kg),kg,measured,sensor,9.26,아웃피더 직후
+TS03_TENSION,TS03,장력 #03,Film Tension #3 (kg),kg,measured,sensor,9.26,리와인더 직전
+RW_ROLL_DIA,REWINDER,리와인더 롤 직경,Rewinder roll diameter (mm),mm,measured,sensor,9.26,권취에 따라 증가
+WEB_SPEED_ACT,WEB_LINE,웹 현재 속도,Web Current Speed (mm/sec),mm/s,measured,sensor,9.26,웹 전 구간에 공통인 값. WEB_LINE 은 특정 센서 위치가 아니라 웹을 대표하는 지점이다
+FILM_LENGTH,R2R_PRINT_01,필름 진행 길이,Film ÁøÇà ±æÀÌ (M),m,measured,sensor,9.26,원본 열이름 한글 깨짐(cp949) - 그대로 매칭
+TRIGGER_4,R2R_PRINT_01,구간 라벨 (전문가 지정),Trigger 4,-,label,sensor,9.26,설비 계측값이 아님. 전문가가 직접 지정한 라벨. Trigger 계열 중 번호 최대본. 값 0~2 / 각 값의 의미는 확인 필요
+TRIGGER_1,R2R_PRINT_01,구간 라벨 (미사용),Trigger,-,superseded,none,9.26,미사용 - Trigger 계열은 번호가 가장 큰 TRIGGER_4 만 사용
+TRIGGER_2,R2R_PRINT_01,구간 라벨 2 (미사용),Trigger 2,-,superseded,none,9.26,미사용 - TRIGGER_4 로 대체 / 1개 런에는 열 자체가 없었음
+FILM_TENSION_SET,R2R_PRINT_01,필름 장력 설정값,Film-Tension Setting Value (kg),kg,setpoint,setting,9.26,어느 장력 존 기준인지 확인 필요
+WEB_SPEED_SET,R2R_PRINT_01,웹 속도 설정값,Web Speed setting value (mm/sec),mm/s,setpoint,setting,9.26,
+RW_TENSION_SET,REWINDER,리와인더 장력 설정값,ReWinder-Tension Setting Value (kg),kg,setpoint,setting,9.26,
+FEED_ACC_TIME,R2R_PRINT_01,필름 급송 가감속 시간,Film-Feeding acceleration/deceleration time (sec),s,setting,setting,9.26,
+OF_KP,OUTFEEDER,아웃피더 제어 Kp,OutFeeder-Control: Kp,-,setting,setting,9.26,
+OF_TI,OUTFEEDER,아웃피더 제어 적분시간,OutFeeder-Control: Integral-Time,-,setting,setting,9.26,
+OF_HYS,OUTFEEDER,아웃피더 제어 히스테리시스,OutFeeder-Control: Hysteresis,-,setting,setting,9.26,
+OF_TI_2,OUTFEEDER,아웃피더 제어 적분시간 (2),OutFeeder-Control: Integral-Time.1,-,setting,setting,9.26,원본에 동일 이름 열 2개 - 값 동일 여부는 수집현황에서 확인
+OF_HYS_2,OUTFEEDER,아웃피더 제어 히스테리시스 (2),OutFeeder-Control: Hysteresis.1,-,setting,setting,9.26,원본에 동일 이름 열 2개
+RW_KP,REWINDER,리와인더 제어 Kp,ReWinder-Control: Kp,-,setting,setting,9.26,
+RW_KI,REWINDER,리와인더 제어 KI,ReWinder-Control: KI,-,setting,setting,9.26,
+RW_KD,REWINDER,리와인더 제어 KD,ReWinder-Control: KD,-,setting,setting,9.26,
+RW_DT,REWINDER,리와인더 제어 주기,ReWinder-Control: dt,s,setting,setting,9.26,
+MASTER_SPEED_SET,R2R_PRINT_01,마스터롤 속도 설정,Master roll speed (mm/sec),mm/s,setting,setting,9.26,어느 요소의 마스터롤인지 확인 필요
+MASTER_ACC_SET,R2R_PRINT_01,마스터롤 가감속 설정,Master roll acceleration/deceleration,-,setting,setting,9.26,단위 확인 필요
+UW_SPEED_SET,UNWINDER,언와인더 속도 설정,Un-Winder speed (mm/sec),mm/s,setting,setting,9.26,
+UW_ACC_SET,UNWINDER,언와인더 가감속 설정,Un-Winder acceleration/deceleration,-,setting,setting,9.26,단위 확인 필요
+IF_SPEED_SET,INFEEDER,인피더 속도 설정,Feeder speed (mm/sec),mm/s,setting,setting,9.26,열이름 Feeder 가 In-feeder 인지 확인 필요
+IF_ACC_SET,INFEEDER,인피더 가감속 설정,Feeder acceleration/deceleration,-,setting,setting,9.26,단위 확인 필요
+RW_SPEED_SET,REWINDER,리와인더 속도 설정,Re-Winder speed (mm/sec),mm/s,setting,setting,9.26,
+RW_ACC_SET,REWINDER,리와인더 가감속 설정,Re-Winder acceleration/deceleration,-,setting,setting,9.26,단위 확인 필요
+FILM_KIND,WEB_LINE,필름 종류,Film kind,-,meta,setting,,소재 정보 - 웹(필름) 자체의 속성이라 WEB_LINE 에 붙인다
+FILM_WIDTH,WEB_LINE,필름 폭,Film width (mm),mm,meta,setting,,소재 정보 - 웹(필름) 자체의 속성
+FILM_THICKNESS,WEB_LINE,필름 두께,Film thickness (mm),mm,meta,setting,,소재 정보 - 웹(필름) 자체의 속성
+RUN_MODEL,R2R_PRINT_01,런 식별자,Model,-,meta,none,,예) Test-23.12.18 - 설비 조건이 아니라 파일 메타라 설정 패널에서 제외(panel=none). 데이터 수집 현황 탭에는 그대로 보인다
+TIME_STAMP,R2R_PRINT_01,타임스탬프,Date,-,time,none,9.26,시간축으로 사용 (ts 열)
+ROW_INDEX,R2R_PRINT_01,행 인덱스,Unnamed: 0,-,meta,none,,엑셀 저장 시 딸려온 인덱스

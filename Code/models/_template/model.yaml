@@ -1,0 +1,56 @@
+# ============================================================
+# AI 모델 메타 규격 (템플릿)
+#
+# 이 파일을 Code/models/<id>/model.yaml 로 복사해 채운다.
+# 대시보드는 이 파일만 보고 입력을 준비하고 출력을 그리므로,
+# 여기 적힌 내용과 predict.py 의 실제 동작이 일치해야 한다.
+# ============================================================
+
+id: _template                 # Code/models/ 아래 폴더명과 반드시 동일
+name: 모델 표시 이름            # 대시보드 탭에 보이는 이름
+version: 0.1.0
+task: anomaly_detection       # labeling | anomaly_detection | generation | optimization
+enabled: true
+
+# 어느 요소를 클릭했을 때 이 모델이 보일지 (config/line.yaml 의 element_id)
+binds: [TS01]
+
+# ------------------------------------------------------------
+# 입력 선언 — 대시보드가 이대로 준비해서 predict() 에 넘긴다
+# ------------------------------------------------------------
+inputs:
+  tags: [TS01_TENSION, WEB_SPEED_ACT]   # config/tags.csv 의 tag_id 만 사용 가능
+  settings: [tension_set, rewinder_set, speed_set]   # 런 조건. 불필요하면 []
+  window:
+    length: 128               # 샘플 수. 전체 런을 받으려면 null
+    stride: 1
+  sample_hz: 9.26             # 학습 시 전제한 샘플링. 다르면 대시보드가 경고한다
+
+# 선행 모델의 출력을 입력으로 받는 경우 (예: 정상구간 마스크)
+# 대시보드는 선행 모델을 먼저 실행해 결과를 extra 로 넘긴다
+depends_on: []
+
+# ------------------------------------------------------------
+# 출력 선언 — schema 는 아래 4개 중 하나여야 한다 (렌더러가 고정되어 있음)
+#   label_segments : 시계열 위 구간 색칠    (구간 분류)
+#   score_series   : 점수 곡선 + 임계선      (이상감지)
+#   series         : 생성 시계열 (실측과 겹침) (신호 생성)
+#   params         : 추천값 표              (파라미터 최적화)
+# ------------------------------------------------------------
+output:
+  schema: score_series
+  fields: [score]
+  threshold: 0.8              # score_series 일 때만 사용
+
+runtime:
+  entry: predict.py:predict   # 진입점. 이 형식 고정
+  python: "3.11"
+  requires: [numpy]           # 추가 설치가 필요한 패키지
+
+artifacts:
+  weights: artifacts/model.pt # 대용량 파일은 artifacts/ 아래 (git 추적 안 함)
+
+train:                        # 선택. 재현성 단계에서 사용
+  entry: null                 # 예) train.py:train
+  dataset_id: r2r_print_autolabel_2024
+  note: 학습에 사용한 런 범위·전처리를 여기에 적는다

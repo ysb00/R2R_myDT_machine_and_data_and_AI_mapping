@@ -1,0 +1,95 @@
+# ============================================================
+# 공정 라인 → 설비 → 요소 계층 정의
+#
+# 역할 : 디지털트윈의 뼈대. element_id 가 형상(shapes/)·태그(tags.csv)·
+#        AI 모델(models.yaml) 세 곳을 잇는 유일한 공통 키다.
+# 규칙 : element_id 는 한 번 정하면 바꾸지 않는다. 바꾸면 세 파일을 함께 고쳐야 한다.
+#        enabled: false 인 요소는 대시보드에 표시하지 않는다(삭제가 아니라 보류).
+# ============================================================
+
+line:
+  id: LINE_R2R_PRINT
+  name: R2R 인쇄 공정 라인
+  equipments: [R2R_PRINT_01]
+
+equipments:
+  - id: R2R_PRINT_01
+    name: R2R 스크린 프린터
+    type: r2r_printer
+    shape_2d: r2r_print_2d          # shapes/r2r_print_2d.json
+    shape_3d: r2r_print_3d          # shapes/r2r_print_3d.json (STEP 바운딩박스 블록)
+    units:                          # 도면상의 4개 구획 (시각적 묶음)
+      - {id: U1, name: Unwinding unit}
+      - {id: U2, name: Screen printing unit}
+      - {id: U3, name: Drying and sintering unit}
+      - {id: U4, name: Rewinding unit}
+
+# ------------------------------------------------------------
+# 요소 (element)
+#   enabled: true  = 대응 태그가 있어 v1 에 구현된 요소
+#   enabled: false = 도면에는 있으나 대응 태그가 없어 보류한 요소
+#                    (센서가 붙으면 true 로 바꾸고 tags.csv 에 행만 추가하면 된다)
+# ------------------------------------------------------------
+elements:
+  - id: UNWINDER
+    name: Unwinder
+    unit: U1
+    role: 권출
+    enabled: true
+
+  - id: INFEEDER
+    name: In-feeder
+    unit: U1
+    role: 웹 구동 (인입)
+    enabled: true
+
+  - id: OUTFEEDER
+    name: Out-feeder
+    unit: U4
+    role: 웹 구동 (배출) · 장력 제어
+    enabled: true
+
+  - id: REWINDER
+    name: Rewinder
+    unit: U4
+    role: 권취 · 장력 제어
+    enabled: true
+
+  # 주의: 값에 '#' 가 있으면 YAML 주석으로 잘리므로 반드시 따옴표로 감쌀 것
+  - id: TS01
+    name: "Tension sensor #01"
+    unit: U4
+    role: 장력 측정 (건조부 출구 / 상단 웹라인)
+    enabled: true
+
+  - id: TS02
+    name: "Tension sensor #02"
+    unit: U4
+    role: 장력 측정 (아웃피더 직후)
+    enabled: true
+
+  - id: TS03
+    name: "Tension sensor #03"
+    unit: U4
+    role: 장력 측정 (리와인더 직전)
+    enabled: true
+
+  # 웹(필름) 자체를 가리키는 요소.
+  #   웹 속도와 소재 정보(종류·폭·두께)는 특정 기계부품이 아니라 '흘러가는 필름'의 속성이다.
+  #   설비 레벨에 두면 요소를 하나도 선택하지 않았을 때만 보여서 찾기 어려웠다.
+  #   그래서 상단 웹라인 위의 한 지점을 대표 위치로 잡아 요소로 승격시켰다.
+  #   주의: 센서가 물리적으로 그 자리에 있다는 뜻이 아니다 (형상 confidence=estimated).
+  - id: WEB_LINE
+    name: 웹 (필름 구간)
+    unit: U2
+    role: 웹 속도 계측 · 소재 정보
+    enabled: true
+
+  # --- 이하 보류: 도면에는 있으나 현재 데이터에 대응 열이 없음 ---
+  - {id: EDGE_GUIDER_01, name: Edge guider (U1),  unit: U1, role: 사행 보정,  enabled: false}
+  - {id: EDGE_SENSOR_01, name: Edge sensor (U1),  unit: U1, role: 엣지 검출,  enabled: false}
+  - {id: DEIONIZER,      name: Deionizer,         unit: U1, role: 정전기 제거, enabled: false}
+  - {id: EDGE_GUIDER_02, name: Edge guider (U4),  unit: U4, role: 사행 보정,  enabled: false}
+  - {id: EDGE_SENSOR_02, name: Edge sensor (U4),  unit: U4, role: 엣지 검출,  enabled: false}
+  - {id: PRINT_UNIT,     name: Screen printing,   unit: U2, role: 인쇄,       enabled: false}
+  - {id: DRY_UNIT,       name: Drying & sintering, unit: U3, role: 건조·소성,  enabled: false}

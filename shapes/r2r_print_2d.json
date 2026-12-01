@@ -1,0 +1,37 @@
+{
+  "_comment": [
+    "역할: 2D 형상 정의. element_id 를 도면 위 클릭 영역(픽셀 좌표)에 연결한다.",
+    "좌표 출처: Code/tools/extract_hotspots.py 가 2D_components.pptx 의 지시선 끝점에서 추출.",
+    "배경 이미지는 비공개 도면에서 파생되므로 cache/ 아래에 두고 git 추적하지 않는다.",
+    "3D 교체 시 이 파일 대신 shape_3d 정의를 쓰면 되고, element_id 는 그대로 재사용한다."
+  ],
+
+  "shape_id": "r2r_print_2d",
+  "equipment_id": "R2R_PRINT_01",
+
+  "background": {
+    "path": "cache/shapes/slide1_bg.png",
+    "width": 1481,
+    "height": 481,
+    "source": "Machine_information_R2R_printing/2D figures/2D_components.pptx (slide 1)"
+  },
+
+  "hotspots": [
+    {"element_id": "UNWINDER",  "x": 56,   "y": 330, "r": 32, "enabled": true},
+    {"element_id": "INFEEDER",  "x": 155,  "y": 210, "r": 24, "enabled": true},
+    {"element_id": "OUTFEEDER", "x": 1232, "y": 352, "r": 24, "enabled": true},
+    {"element_id": "REWINDER",  "x": 1441, "y": 321, "r": 32, "enabled": true},
+    {"element_id": "TS01",      "x": 1398, "y": 213, "r": 20, "enabled": true},
+    {"element_id": "TS02",      "x": 1256, "y": 401, "r": 20, "enabled": true},
+    {"element_id": "TS03",      "x": 1353, "y": 322, "r": 20, "enabled": true},
+    {"element_id": "WEB_LINE",  "x": 870,  "y": 209, "r": 20, "enabled": true},
+
+    {"element_id": "EDGE_GUIDER_01", "x": 361,  "y": 387, "r": 20, "enabled": false},
+    {"element_id": "EDGE_SENSOR_01", "x": 361,  "y": 338, "r": 20, "enabled": false},
+    {"element_id": "DEIONIZER",      "x": 378,  "y": 297, "r": 20, "enabled": false},
+    {"element_id": "EDGE_SENSOR_02", "x": 1339, "y": 344, "r": 20, "enabled": false},
+    {"element_id": "EDGE_GUIDER_02", "x": 1299, "y": 459, "r": 20, "enabled": false},
+    {"element_id": "PRINT_UNIT",     "x": 480,  "y": 250, "r": 40, "enabled": false},
+    {"element_id": "DRY_UNIT",       "x": 1000, "y": 250, "r": 40, "enabled": false}
+  ]
+}
